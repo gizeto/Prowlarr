@@ -6,6 +6,8 @@ interface CssExports {
   'errorMessage': string;
   'pageContentBodyWrapper': string;
   'postersInnerContentBody': string;
+  'searchFilterContainer': string;
+  'searchFilterInput': string;
   'tableInnerContentBody': string;
 }
 export const cssExports: CssExports;

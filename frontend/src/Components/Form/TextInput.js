@@ -130,6 +130,7 @@ class TextInput extends Component {
       placeholder,
       name,
       value,
+      isDisabled,
       hasError,
       hasWarning,
       hasButton,
@@ -145,6 +146,7 @@ class TextInput extends Component {
         ref={this.setInputRef}
         type={type}
         readOnly={readOnly}
+        disabled={isDisabled}
         autoFocus={autoFocus}
         placeholder={placeholder}
         className={classNames(
@@ -181,6 +183,7 @@ TextInput.propTypes = {
   placeholder: PropTypes.string,
   name: PropTypes.string.isRequired,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.array]).isRequired,
+  isDisabled: PropTypes.bool,
   hasError: PropTypes.bool,
   hasWarning: PropTypes.bool,
   hasButton: PropTypes.bool,
@@ -199,6 +202,7 @@ TextInput.defaultProps = {
   type: 'text',
   readOnly: false,
   autoFocus: false,
+  isDisabled: false,
   value: ''
 };
 

@@ -2,6 +2,7 @@ import _ from 'lodash';
 import PropTypes from 'prop-types';
 import React, { Component } from 'react';
 import Alert from 'Components/Alert';
+import TextInput from 'Components/Form/TextInput';
 import LoadingIndicator from 'Components/Loading/LoadingIndicator';
 import PageContent from 'Components/Page/PageContent';
 import PageContentBody from 'Components/Page/PageContentBody';
@@ -261,8 +262,10 @@ class SearchIndex extends Component {
       customFilters,
       sortKey,
       sortDirection,
+      searchFilter,
       onSortSelect,
       onFilterSelect,
+      onSearchFilterChange,
       isSmallScreen,
       hasIndexers,
       ...otherProps
@@ -302,6 +305,17 @@ class SearchIndex extends Component {
             </TableOptionsModalWrapper>
 
             <PageToolbarSeparator />
+
+            <div className={styles.searchFilterContainer}>
+              <TextInput
+                className={styles.searchFilterInput}
+                name="searchFilter"
+                value={searchFilter}
+                placeholder={translate('Search')}
+                isDisabled={hasNoSearchResults}
+                onChange={onSearchFilterChange}
+              />
+            </div>
 
             <SearchIndexSortMenu
               sortKey={sortKey}
@@ -426,11 +440,13 @@ SearchIndex.propTypes = {
   selectedFilterKey: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   filters: PropTypes.arrayOf(PropTypes.object).isRequired,
   customFilters: PropTypes.arrayOf(PropTypes.object).isRequired,
+  searchFilter: PropTypes.string.isRequired,
   sortKey: PropTypes.string,
   sortDirection: PropTypes.oneOf(sortDirections.all),
   isSmallScreen: PropTypes.bool.isRequired,
   onSortSelect: PropTypes.func.isRequired,
   onFilterSelect: PropTypes.func.isRequired,
+  onSearchFilterChange: PropTypes.func.isRequired,
   onSearchPress: PropTypes.func.isRequired,
   onBulkGrabPress: PropTypes.func.isRequired,
   hasIndexers: PropTypes.bool.isRequired

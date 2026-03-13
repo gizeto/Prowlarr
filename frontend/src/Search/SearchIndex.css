@@ -42,6 +42,20 @@
   flex-grow: 1;
 }
 
+.searchFilterContainer {
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+  height: $toolbarHeight;
+}
+
+.searchFilterInput {
+  composes: input from '~Components/Form/TextInput.css';
+
+  box-sizing: border-box;
+  width: 220px;
+}
+
 @media only screen and (max-width: $breakpointSmall) {
   .pageContentBodyWrapper {
     flex-basis: auto;
@@ -53,5 +67,13 @@
 
   .postersInnerContentBody {
     padding: calc($pageContentBodyPaddingSmallScreen - 5px);
+  }
+
+  .searchFilterContainer {
+    margin: 0 5px;
+  }
+
+  .searchFilterInput {
+    width: 180px;
   }
 }

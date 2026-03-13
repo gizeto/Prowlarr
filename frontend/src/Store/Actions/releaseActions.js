@@ -37,6 +37,7 @@ export const defaultState = {
   sortDirection: sortDirections.ASCENDING,
   secondarySortKey: 'sortTitle',
   secondarySortDirection: sortDirections.ASCENDING,
+  searchFilter: '',
 
   defaults: {
     searchType: 'search',
@@ -257,6 +258,7 @@ export const UPDATE_RELEASE = 'releases/updateRelease';
 export const SET_RELEASES_FILTER = 'releases/setReleasesFilter';
 export const SET_RELEASES_TABLE_OPTION = 'releases/setReleasesTableOption';
 export const SET_SEARCH_DEFAULT = 'releases/setSearchDefault';
+export const SET_RELEASES_SEARCH_FILTER = 'releases/setReleasesSearchFilter';
 
 //
 // Action Creators
@@ -272,6 +274,7 @@ export const updateRelease = createAction(UPDATE_RELEASE);
 export const setReleasesFilter = createAction(SET_RELEASES_FILTER);
 export const setReleasesTableOption = createAction(SET_RELEASES_TABLE_OPTION);
 export const setSearchDefault = createAction(SET_SEARCH_DEFAULT);
+export const setReleasesSearchFilter = createAction(SET_RELEASES_SEARCH_FILTER);
 
 //
 // Helpers
@@ -437,6 +440,14 @@ export const reducers = createHandleActions({
       ...newState.defaults,
       ...payload
     };
+
+    return updateSectionState(state, section, newState);
+  },
+
+  [SET_RELEASES_SEARCH_FILTER]: function(state, { payload }) {
+    const newState = getSectionState(state, section);
+
+    newState.searchFilter = payload.searchFilter;
 
     return updateSectionState(state, section, newState);
   },

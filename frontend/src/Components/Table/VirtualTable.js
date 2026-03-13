@@ -114,7 +114,6 @@ class VirtualTable extends Component {
       className,
       items,
       scroller,
-      focusScroller,
       header,
       headerHeight,
       rowHeight,
@@ -132,7 +131,8 @@ class VirtualTable extends Component {
       height: undefined,
       position: undefined,
       willChange: undefined,
-      overflow: undefined,
+      overflowX: undefined,
+      overflowY: undefined,
       width: undefined
     };
 
@@ -156,7 +156,7 @@ class VirtualTable extends Component {
               <Scroller
                 className={className}
                 scrollDirection={scrollDirections.HORIZONTAL}
-                autoFocus={focusScroller}
+                autoFocus={false}
               >
                 {header}
                 <div ref={registerChild}>
@@ -202,7 +202,6 @@ VirtualTable.propTypes = {
   scrollIndex: PropTypes.number,
   scrollTop: PropTypes.number,
   scroller: PropTypes.instanceOf(Element).isRequired,
-  focusScroller: PropTypes.bool.isRequired,
   header: PropTypes.node.isRequired,
   headerHeight: PropTypes.number.isRequired,
   rowRenderer: PropTypes.func.isRequired,
@@ -212,8 +211,7 @@ VirtualTable.propTypes = {
 VirtualTable.defaultProps = {
   className: styles.tableContainer,
   headerHeight: 38,
-  rowHeight: ROW_HEIGHT,
-  focusScroller: true
+  rowHeight: ROW_HEIGHT
 };
 
 export default VirtualTable;

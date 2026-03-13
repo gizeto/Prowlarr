@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { createSelector } from 'reselect';
 import withScrollPosition from 'Components/withScrollPosition';
-import { bulkGrabReleases, cancelFetchReleases, clearReleases, fetchReleases, setReleasesFilter, setReleasesSort, setReleasesTableOption } from 'Store/Actions/releaseActions';
+import { bulkGrabReleases, cancelFetchReleases, clearReleases, fetchReleases, setReleasesFilter, setReleasesSearchFilter, setReleasesSort, setReleasesTableOption } from 'Store/Actions/releaseActions';
 import { fetchDownloadClients } from 'Store/Actions/Settings/downloadClients';
 import createDimensionsSelector from 'Store/Selectors/createDimensionsSelector';
 import createReleaseClientSideCollectionItemsSelector from 'Store/Selectors/createReleaseClientSideCollectionItemsSelector';
@@ -40,6 +40,10 @@ function createMapDispatchToProps(dispatch, props) {
 
     onFilterSelect(selectedFilterKey) {
       dispatch(setReleasesFilter({ selectedFilterKey }));
+    },
+
+    onSearchFilterChange({ value: searchFilter }) {
+      dispatch(setReleasesSearchFilter({ searchFilter }));
     },
 
     onSearchPress(payload) {
@@ -92,6 +96,7 @@ SearchIndexConnector.propTypes = {
   isSmallScreen: PropTypes.bool.isRequired,
   onSearchPress: PropTypes.func.isRequired,
   onBulkGrabPress: PropTypes.func.isRequired,
+  onSearchFilterChange: PropTypes.func.isRequired,
   dispatchCancelFetchReleases: PropTypes.func.isRequired,
   dispatchClearReleases: PropTypes.func.isRequired,
   dispatchFetchDownloadClients: PropTypes.func.isRequired,
